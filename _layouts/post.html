@@ -13,6 +13,7 @@ layout: default
 
   <div class="post-content">{{ content | replace: 'src="assets/', 'src="/assets/' | replace: 'src="../assets/', 'src="/assets/' | replace: 'src="../../assets/', 'src="/assets/' }}</div>
   {% if page.toc %}{% include toc.html %}{% endif %}
+  {% include citations.html %}
 
   <footer class="post-footer">
     {% if page.tags.size > 0 %}

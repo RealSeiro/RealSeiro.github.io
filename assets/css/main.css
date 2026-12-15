@@ -262,6 +262,26 @@ img, svg { display: block; }
 .highlight .nb, .highlight .bp { color: #56b6c2; }
 .highlight .o { color: #abb2bf; }
 
+/* ---------- citations (see _includes/citations.html) ---------- */
+:root { --cite: #2563eb; }
+:root[data-theme="dark"] { --cite: #7aa7ff; }
+.post-content a.cite { box-shadow: none; border-bottom: 1px dotted var(--secondary); scroll-margin-top: 50vh; }
+.post-content a.cite-year { color: var(--secondary); font-size: .86em; border-bottom-color: transparent; }
+.post-content a.cite:hover, .post-content a.cite:focus-visible { color: var(--cite); border-bottom-color: var(--cite); opacity: 1; }
+.cite-card {
+  position: absolute; z-index: 20; width: max-content; max-width: min(420px, calc(100vw - 24px)); padding: 12px 14px;
+  font-size: 14px; line-height: 1.55; color: var(--content); background: var(--entry);
+  border: 1px solid var(--tertiary); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+}
+.cite-card p { margin: 0; }
+.cite-card a { color: var(--cite); }
+.cite-card a:hover { text-decoration: underline; }
+.post-content li[data-ref] { font-size: 15px; color: var(--secondary); margin-top: 10px; scroll-margin-top: calc(var(--header-height) + 24px); }
+.post-content li[data-ref] a:not(.cite-back) { color: var(--content); }
+.post-content li[data-ref] [id^="ref-"] { scroll-margin-top: calc(var(--header-height) + 24px); }
+.post-content li[data-ref]:has(:target) { background: color-mix(in srgb, var(--cite) 10%, transparent); border-radius: 4px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cite) 10%, transparent); }
+.post-content a.cite-back { box-shadow: none; color: var(--cite); padding: 0 4px; }
+
 /* ---------- post footer ---------- */
 .post-footer { margin-top: 56px; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 10px; }

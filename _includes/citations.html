@@ -1,0 +1,54 @@
+<script>
+  // Citations: [Author et al., 2026](#ref-key) in the text, <span id="ref-key"></span> at the start of a reference item.
+  // Hover or keyboard focus shows the reference in a card; a click jumps to the list, and ↩ goes back.
+  (function () {
+    var body = document.querySelector(".post-content"), cites = body.querySelectorAll('a[href^="#ref-"]');
+    if (!cites.length) return;
+    var card = document.createElement("div"), timer, last = {};
+    card.className = "cite-card"; card.id = "cite-card"; card.setAttribute("role", "tooltip"); card.hidden = true;
+    document.body.appendChild(card);
+
+    function item(a) {
+      var el = document.getElementById(a.getAttribute("href").slice(1));
+      return el && el.closest("li");
+    }
+    function hide() { clearTimeout(timer); timer = setTimeout(function () { card.hidden = true; }, 180); }
+    function show(a) {
+      clearTimeout(timer);
+      card.innerHTML = a._ref; card.hidden = false;
+      var r = a.getClientRects()[0], w = card.offsetWidth, h = card.offsetHeight;
+      var x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 12));
+      var y = r.top - h - 8 < 68 ? a.getBoundingClientRect().bottom + 8 : r.top - h - 8;   // below when the header is in the way
+      card.style.left = x + window.scrollX + "px"; card.style.top = y + window.scrollY + "px";
+    }
+
+    cites.forEach(function (a) {
+      var li = item(a);
+      if (!li) return;
+      var copy = li.cloneNode(true);
+      copy.querySelectorAll("[id], .cite-back").forEach(function (e) { e.remove(); });
+      a._ref = copy.innerHTML;
+      a.classList.add("cite");
+      if (/\d{4}/.test(a.textContent)) a.classList.add("cite-year");
+      a.setAttribute("aria-describedby", "cite-card");
+      a.addEventListener("mouseenter", function () { if (matchMedia("(hover: hover)").matches) show(a); });
+      a.addEventListener("mouseleave", hide);
+      a.addEventListener("focus", function () { if (a.matches(":focus-visible")) show(a); });
+      a.addEventListener("blur", hide);
+      a.addEventListener("click", function () { last[li.dataset.ref] = a; card.hidden = true; });
+      if (!li.dataset.ref) {
+        var key = li.dataset.ref = a.getAttribute("href").slice(1), back = document.createElement("a");
+        last[key] = a;
+        back.href = "#"; back.className = "cite-back"; back.textContent = "↩"; back.title = "Back to text";
+        back.setAttribute("aria-label", "Back to text");
+        back.addEventListener("click", function (e) {
+          e.preventDefault(); last[key].scrollIntoView({ block: "center" }); last[key].focus({ preventScroll: true });
+        });
+        (li.querySelector("p") || li).append(" ", back);
+      }
+    });
+    card.addEventListener("mouseenter", function () { clearTimeout(timer); });
+    card.addEventListener("mouseleave", hide);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") card.hidden = true; });
+  })();
+</script>
